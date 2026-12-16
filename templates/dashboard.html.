@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Job Tracker</title>
+</head>
+<body>
+
+    <h1>Job Application Tracker Dashboard</h1>
+
+    <h2>Application Statistics</h2>
+
+    <p>Total Applications: {{ total }}</p>
+    <p>Applied: {{ applied }}</p>
+    <p>Interviews: {{ interview }}</p>
+    <p>Selected: {{ selected }}</p>
+    <p>Rejected: {{ rejected }}</p>
+
+    <hr>
+
+    <h2>My Applications</h2>
+
+    <a href="/add">Add New Application</a>
+
+    <table border="1">
+        <tr>
+            <th>Company</th>
+            <th>Job Role</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for application in applications %}
+        <tr>
+            <td>{{ application.company }}</td>
+            <td>{{ application.role }}</td>
+            <td>{{ application.status }}</td>
+            <td>
+                <a href="/edit/{{ application.id }}">Edit</a>
+                |
+                <a href="/delete/{{ application.id }}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+    <a href="/logout">Logout</a>
+
+</body>
+</html>
