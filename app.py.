@@ -25,6 +25,7 @@ class Application(db.Model):
     role = db.Column(db.String(100), nullable=False)
     status = db.Column(db.String(50), default='Applied')
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
+date = db.Column(db.String(20))
 
 
 # Login Protection
