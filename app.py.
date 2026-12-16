@@ -121,6 +121,7 @@ def add_application():
         new_app = Application(
             company=request.form['company'],
             role=request.form['role'],
+date=request.form['date'],
             status=request.form['status'],
             user_id=session['user_id']
         )
